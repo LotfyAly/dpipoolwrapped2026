@@ -206,6 +206,41 @@ body.picker-open{overflow:hidden}
  .history-scroll{max-height:min(68vh,530px)}
 }
 @media(max-width:360px){.history-player .avatar{display:none}}
+
+/* Desktop pool clock: use horizontal space and keep the story navigation visible. */
+@media (min-width:741px) {
+  .story-body:has(.clock-wave) { display:block; min-height:0; }
+  .story-slide:has(.clock-wave) {
+    display:grid;
+    grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);
+    align-content:safe center;
+    align-items:center;
+    justify-items:center;
+    gap:clamp(8px,1.4vh,14px) 18px;
+    padding:clamp(10px,2vh,22px) clamp(18px,4vw,48px);
+    height:100%;
+    min-height:0;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  .story-slide:has(.clock-wave) > * { min-width:0; max-width:100%; }
+  .story-slide:has(.clock-wave) > :is(.story-kicker,.story-title,.story-sub) { grid-column:1 / -1; }
+  .story-slide:has(.clock-wave) .story-title { font-size:clamp(32px,5vh,48px); line-height:1.04; }
+  .story-slide:has(.clock-wave) .story-sub { font-size:clamp(14px,1.9vh,18px); line-height:1.35; max-width:680px; }
+  .story-slide:has(.clock-wave) .clock-wave { width:100%; padding:8px 10px 6px; }
+  .story-slide:has(.clock-wave) .clock-wave svg { width:100%; height:auto; max-height:clamp(110px,29vh,220px); }
+  .story-slide:has(.clock-wave) .story-metrics { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; width:100%; margin:0; }
+  .story-slide:has(.clock-wave) .story-metric { padding:clamp(8px,1.5vh,13px) 10px; min-width:0; }
+  .story-slide:has(.clock-wave) .story-metric strong { font-size:clamp(26px,4.7vh,40px); }
+  .story-slide:has(.clock-wave) .wave-detail { min-height:0; padding:2px 0; }
+}
+@media (min-width:741px) and (max-height:650px) {
+  .story-slide:has(.clock-wave) { gap:7px 12px; padding:8px 18px; }
+  .story-slide:has(.clock-wave) .story-title { font-size:clamp(27px,4.9vh,34px); }
+  .story-slide:has(.clock-wave) .story-metrics { gap:6px; }
+  .story-slide:has(.clock-wave) .story-metric { padding:7px 8px; }
+  .story-slide:has(.clock-wave) .clock-wave svg { max-height:clamp(90px,24vh,155px); }
+}
 </style></head><body><header><nav class="nav"><div class="brand"><div class="ball"><span>8</span></div> dpi pool<span style="color:var(--lime)">.</span></div><div class="nav-tabs" role="tablist" aria-label="Dashboard"><button role="tab" aria-selected="true" class="active" data-page="wrapped">Wrapped</button><button role="tab" aria-selected="false" data-page="heroes">Helden</button><button role="tab" aria-selected="false" data-page="matchups">Matchups</button><button role="tab" aria-selected="false" data-page="ranking">Klassement</button></div><div class="nav-year">SEIZOEN 2026</div></nav></header><main>
 <section id="wrapped" class="page active" role="tabpanel"><div class="hero"><div><div class="eyebrow">Het pooljaar in cijfers</div><h1>dpi pool<br><em>wrapped.</em></h1><p>Van de eerste break tot de laatste bal. Dit waren de duels, rivaliteiten en opvallendste momenten van 2026.</p><button class="cta" id="heroStory">Start jouw persoonlijke Wrapped <span aria-hidden="true">→</span></button></div><div class="hero-fig"><div class="orb"></div><div class="hero-number" id="heroCount"></div><div>potjes gespeeld</div></div></div><div class="summary" id="summary"></div><div class="section-title"><h2>Jouw persoonlijke Wrapped</h2><p>Kies een speler en ontdek zijn of haar pooljaar.</p></div><div class="personal"><div class="pers-left"><label for="personPick">Speler</label><select id="person" hidden aria-hidden="true" tabindex="-1"></select><button type="button" class="player-pick" id="personPick" aria-haspopup="dialog"><span id="personPickName">Kies een speler</span><span aria-hidden="true">⌄</span></button><div id="personalProfile" class="profile"></div><button class="cta" id="startStory">Bekijk mijn Wrapped <span aria-hidden="true">→</span></button></div><div class="personal-grid" id="personalStats"></div></div><div class="section-title history-title"><div><h2>Alle gespeelde potjes</h2><p id="personalHistorySummary" aria-live="polite"></p></div></div><section class="panel personal-history" aria-label="Persoonlijke wedstrijdhistorie"><div class="history-scroll" id="historyScroll" tabindex="0" role="region" aria-label="Scroll door alle gespeelde potjes"><div class="history-head" aria-hidden="true"><span>Datum &amp; tijd</span><span>Tegenstander</span><span>Resultaat / ELO</span></div><ul id="personalHistory" class="history-list"></ul></div></section></section>
 <section id="heroes" class="page" role="tabpanel"><div class="page-head"><div><div class="eyebrow">Een jaar vol records</div><h1>De helden van de pooltafel.</h1></div><p>De grootste prestaties en opvallendste records uit de geregistreerde wedstrijdhistorie van 2026.</p></div><div class="awards" id="awards"></div></section>
